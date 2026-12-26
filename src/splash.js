@@ -18,7 +18,7 @@ window.Splash = (() => {
     await el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 1 : 420, easing: 'ease-out', fill: 'forwards' }).finished; el.hidden = true;
   }
   return {
-    intro: ready => type(['KTLG', 'Every store from here is generated.', 'Welcome to the future of recursive self-improvement for store visuals and commerce.', 'Your store should work harder than you do.'], ready, 17, 900),
+    intro: ready => type(['KTLG', 'Stores that remake themselves.', 'Making yours now.'], ready, 17, 900),
     next: (ready, no, layout) => type([`Store no. ${no}`, `${layout}.`], ready, 22, 350),
   };
 })();

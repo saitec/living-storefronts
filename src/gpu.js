@@ -30,8 +30,8 @@ vec3 person(sampler2D s, vec2 uv){ vec3 c = min(texture(s, uv).rgb / .985, 1.);
 vec3 film(vec2 px){
   vec2 uv = (px - rect.xy) / rect.zw; float a = rect.z / rect.w; vec2 z = a > aF ? vec2(1., aF/a) : vec2(a/aF, 1.);
   float zoom = 1.03; vec2 c = vec2(mix(z.x*.5, 1. - z.x*.5, fx), .5);
-  vec2 q = c + (uv - .5) * z / zoom; q.y += max(still, 0.) * smoothstep(.55, 1., a / 1.6);   // headroom under the nav, backdrop mirrored
-  if (q.y > 1.) q.y = 2. - q.y; q = clamp(q, .002, .998); vec2 e = 1. / vec2(textureSize(F, 0));
+  vec2 q = c + (uv - .5) * z / zoom; q.y += max(still, 0.) * (a < .8 ? 1. : smoothstep(.55, 1., a / 1.6));   // headroom under the nav, backdrop mirrored
+  if (q.y > 1.) q.y = .96 + abs(mod(q.y - 1., .08) - .04); q = clamp(q, .002, .998); vec2 e = 1. / vec2(textureSize(F, 0));
   vec3 m = texture(F, q).rgb, b = (texture(F, q+vec2(e.x,0)).rgb + texture(F, q-vec2(e.x,0)).rgb + texture(F, q+vec2(0,e.y)).rgb + texture(F, q-vec2(0,e.y)).rgb) * .25;
   m = clamp(m + (m - b) * (still >= 0. ? .25 : .8), 0., 1.);
   float full = smoothstep(.6, 1., rect.z / R.x);

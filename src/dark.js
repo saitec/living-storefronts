@@ -8,7 +8,7 @@ faux-patent-leather-leggins|patent|Patent Pending|Trousers|noir|22200|Shine firs
 vynil-shorts|vinyl|On Vinyl|Trousers|noir|27200|Sounds better at night.|Black vinyl shorts|Fabric:97% polyurethane, 3% elastane;Colour:Black;Waist:High;Fastening:Hidden back zip;Sizes:S to L
 draped-corset-in-lime|lime|In the Limelight|Corsets|emerald|16000|Salt optional.|Lime green draped corset|Fabric:97% cotton, 3% elastane;Colour:Lime;Front:Gathered twist;Sizes:S, L
 draped-corset-with-fancy|lemon|Main Squeeze|Corsets|saffron|13400|Easy on the ice.|Lemon print draped corset|Fabric:100% cotton;Colour:Lemon yellow;Front:Gathered twist;Sizes:S, M
-maxi-halter-neck-dress|smoothie|Green Light|Dresses|emerald|20000|Go on, then.|Green backless maxi dress|Fabric:100% viscose;Colour:Green;Neck:Halter, tied;Back:Open;Sizes:S, M
+maxi-halter-neck-dress|smoothie|Green Room|Dresses|emerald|20000|Go on, then.|Green backless maxi dress|Fabric:100% viscose;Colour:Green;Neck:Halter, tied;Back:Open;Sizes:S, M
 dramatic-dress|drama|Drama, Queen|Dresses|noir|101900|Enters twice.|Black gown with a train|Fabric:Tulle over polyester;Colour:Black;Skirt:A-line, with a train;Straps:Thin, adjustable;Sizes:M
 mini-slipdress-in-cream|cream|Cream Rises|Dresses|ivory|12900|Straight to the top.|Cream silk mini slip dress|Fabric:100% silk;Colour:Cream;Neck:V-neck;Straps:Thin, adjustable;Sizes:S, M
 halter-neck-dress-in-caramel|caramel|Slow Burn|Dresses|saffron|26200|Stir, don’t rush.|Caramel silk halter dress|Fabric:100% silk;Colour:Caramel;Neck:Halter, tied;Back:Open;Sizes:S, M
@@ -17,7 +17,7 @@ linen-dress-with-ethno|linen|Line of Best Fit|Dresses|ivory|9500|Goes through ev
 halter-neck-dress-in-blue|blueberry|Feeling Blue|Dresses|indigo|18200|And loving it.|Blueberry silk halter dress|Fabric:100% silk;Colour:Blueberry;Neck:Halter, tied;Back:Open;Sizes:S, M
 silk-mermaid-skirt|mermaid|Catch of the Day|Skirts|noir|29200|The one that didn’t get away.|Black silk mermaid skirt|Fabric:100% silk;Colour:Black;Length:Floor;Fastening:Back lacing, hidden zip;Sizes:One size
 silk-halter-maxi-dress|pearl|Pearl of Wisdom|Dresses|ivory|18400|Never wear flats.|Pearl silk halter maxi dress|Fabric:100% silk;Colour:Pearl;Neck:Halter, tied;Slit:Side;Sizes:M
-blazer-dress|blazer|Business Casualty|Dresses|emerald|98000|The meeting is over.|Pinstripe wool blazer dress|Fabric:100% wool;Colour:Deep green;Lining:Viscose;Lapels:Peaked;Sizes:One size
+blazer-dress|blazer|Business Casualty|Dresses|indigo|98000|The meeting is over.|Pinstripe wool blazer dress|Fabric:100% wool;Colour:Navy pinstripe;Lining:Viscose;Lapels:Peaked;Sizes:One size
 mid-waist-shorts|leathershorts|Short Notice|Trousers|noir|14200|Be ready in five.|Faux leather shorts|Fabric:Coated cotton;Colour:Black;Waist:Mid;Fastening:Zip and snap;Sizes:S to L
 gloria-corset|gloria|Glory Box|Corsets|noir|46200|Give me a reason.|Black satin corset top|Fabric:100% silk satin;Colour:Black;Boning:Internal;Fastening:Back lacing;Sizes:One size
 faux-fur-lapel-coat|pinkcoat|In the Pink|Coats|crimson|98700|Doing very well, thanks.|Pink wool coat with a furry collar|Fabric:100% wool;Colour:Pink;Collar:Faux fur;Fastening:Double-breasted snaps;Sizes:One size
