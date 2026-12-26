@@ -1,5 +1,7 @@
 # Living storefronts
 
+**Hosted version:** https://saitec.github.io/living-storefronts/
+
 **Your store should work harder than you do.**
 
 So, a question. Why does every online store look the same at 9 in the morning as it does at 9 at night? Same banner. Same grid. Same photo of the same jacket, shown to a student, a stylist and someone buying a gift for their dad.
