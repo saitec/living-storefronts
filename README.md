@@ -297,3 +297,5 @@ Then open `http://localhost:4655`. To change something, edit the files in `src/`
 | `media/video/` | Fifteen clips, sharp enough for a deck |
 | `media/gif/` | The same clips as GIFs, for Slack and docs |
 | `media/img/` | Stills of every store, page and view |
+
+**Guides:** [How to change something](CONTRIBUTING.md) · [notes for agents](AGENTS.md) · [whose work we use](THIRD-PARTY.md)
