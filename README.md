@@ -333,3 +333,7 @@ Then open `http://localhost:4655`. To change something, edit the files in `src/`
 | `media/img/` | Stills of every store, page and view |
 
 **Guides:** [How to change something](CONTRIBUTING.md) · [notes for agents](AGENTS.md) · [whose work we use](THIRD-PARTY.md)
+
+## Licence
+
+The code is under the [MIT licence](LICENSE), so take it and build with it. The pictures and videos are not part of that. The fashion pictures belong to Farak and the After Dark ones to Serotoninn, so ask them before using theirs.

@@ -10,4 +10,4 @@ The electronics, furniture, CPG and marketplace pictures were generated for this
 
 Farak, Moncler, Loewe, Allbirds, Graza and Fear of God were studied for how they sell a product. Nothing of theirs is in here, except Farak's pictures above.
 
-There's no open licence on the code yet, so ask before reusing it.
+The code is under the [MIT licence](LICENSE). That covers the code and the written guides only, not the pictures, videos, logos or fonts.
