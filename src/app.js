@@ -32,6 +32,9 @@ const card = c => { if (c.night) return nightCard(c); if (c.g) return `<button c
 const NINE = ['ChatGPT', 'Claude', 'Gemini', 'Muse', 'Instinct', 'Grokbot', 'Minis', 'Dots', 'Duet'], SCENE = { headphones: 'g/p-listen.webp', camera: 'g/p-camera.webp', chair: 'g/p-chair.webp', lamp: 'g/p-lamp.webp', armchair: 'g/w-lamp.webp', can: 'g/p-can.webp', lather: 'g/w-lather3.webp', kettle: 'g/w-kettle3.webp', cabinet: 'g/w-cabinet.webp', crunch: 'g/w-crunch3.webp' };
 const above = n => { const s = n > 50000 ? 10000 : n > 10000 ? 5000 : n > 2000 ? 1000 : 100; return (Math.floor(n / s) + 1) * s; };
 
+/* a product that moves, then one that doesn't, so no shelf ever stands still; the first few can be left where they are */
+const moves = c => c.clip || c.film || TURN.includes(c.id), weave = (l, skip = 0) => { const a = [], b = []; l.slice(skip).forEach(c => (moves(c) ? a : b).push(c)); const out = l.slice(0, skip); while (a.length || b.length) { if (a.length) out.push(a.shift()); if (b.length) out.push(b.shift()); } return out; };
+
 /* ---------- media for the opening ---------- */
 const stage = window.Stage?.($('#stage')); let gl = !!stage; if (!gl) $('#pin').classList.add('nogl');
 const film = { el: null, still: -1, aspect: 2.667, fx: .72 }, view = { mode: 'mid', paper: [1, 1, 1] }; let cast = [], token = 0;
@@ -123,10 +126,12 @@ function build() { shot = null;
   favd = fav?.id || ''; if (fav && here !== 'team') titles.unshift(mix([`Because You Liked “${fav.name}”`, `More Like “${fav.name}”`, 'We Saw You Looking', 'Back by Your Demand'].filter(t => t.length < 32))[0]);
   const front = (l, x) => { const i = l.indexOf(x); if (i > 0) l.splice(i, 1); if (i) l.unshift(x); };
   if (carry && !carry.same) { const w = P.wides.find(x => x.src === carry.w); if (w && w.src !== heroSrc) front(wides, w); if (carry.v) front(ports, carry.v); if (carry.t) front(titles, carry.t); }
+  if (here === 'fashion' && heroSrc) wides.unshift({ src: `c/snow${small() ? '-m' : ''}.webp`, h: 'Your Photos, Moving', p: 'One shoot. Pictures and film.', pos: '72% 50%' });   // when the opening is a still, the film plays further down
   USED.clear(); [heroSrc, ...ports].forEach(x => USED.add(x)); const seen_ = ports.slice(0, 2).map(x => inPort[x] || (x.match(/^d\/(\w+)-\d/) || [])[1]).concat(big_);
   let pile = [...(fav ? [fav, ...mix(C.filter(c => c !== fav && c.kind === fav.kind)).slice(0, 2)] : [])]; pile.push(...mix(C.filter(c => !pile.includes(c) && !seen_.includes(c.id))));
+  pile = weave(pile, fav ? 1 : 0);
   if (carry?.g && !carry.same) { const g = [...new Set([fav, ...carry.g.map(by)])].filter(c => c && ALL.includes(c)); pile = [...g, ...pile.filter(c => !g.includes(c))]; }
-  const shown = new Set(), goods_ = n => { const out = []; while (out.length < Math.min(n, C.length)) { if (!pile.length) pile = mix(C.filter(c => !out.includes(c))).sort((a, b) => shown.has(a) - shown.has(b)); out.push(pile.shift()); } out.slice(0, 5).forEach(c => shown.add(c)); return out; };   // what led one row stays at the back of the next
+  const shown = new Set(), goods_ = n => { const out = []; while (out.length < Math.min(n, C.length)) { if (!pile.length) pile = weave(mix(C.filter(c => !out.includes(c)))).sort((a, b) => shown.has(a) - shown.has(b)); out.push(pile.shift()); } out.slice(0, 5).forEach(c => shown.add(c)); return out; };   // what led one row stays at the back of the next
   const like = (src, used = []) => { const a = (HERO[src] || [(src.match(/^d\/(\w+)-\d/) || [])[1]]).map(by).filter(c => c && C.includes(c)); if (!a.length) return null; const n = c => (c === fav ? 4 : 0) + (a.some(x => x.kind === c.kind) ? 2 : 0) + (a.some(x => x.world === c.world) ? 1 : 0); return [...a, ...C.filter(c => !a.includes(c) && !used.includes(c)).sort((x, y) => n(y) - n(x))].slice(0, 3); };
   const k = { like, P, wide: i => wides[i % wides.length], port: i => ports[i % ports.length], title: i => titles[i % titles.length], goods: goods_, peek: n => pile.slice(0, n), card, pic, rs, count: C.length, worn, film: filmHTML, marks };
   $('#shop').className = 'plan-' + plan; const hero = P.wides.find(w => w.src === heroSrc); k.wide = i => wides[i]; k.pair = [wides[0] || hero, { src: ports[0] }]; k.word = titles[0]; shot = { g: pile.slice(0, 7).map(c => c.id), w: wides[0]?.src, v: ports[0], t: titles[0] }; const row = () => col(k, 0, 10);
@@ -181,7 +186,7 @@ async function generate(page = here) {
   const seed = carry?.seed || (Math.random() * 2 ** 31 | 0) || 1; rnd = seeded(seed); here = page; P = PAGES[page]; C = P.all ? ALL.filter(c => !c.night) : P.mix ? [...ALL.filter(c => c.page === page), ...mix(ALL.filter(c => c.page !== page && !c.night)).slice(0, 24)] : ALL.filter(c => c.page === page);
   if (P.mix) { const f = mine_()[0]; if (f && !C.includes(f)) C.unshift(f); }   // what the hello promises has to be on the shelf
   born = performance.now(); if (carry?.same && carry.no) nth = carry.no; else nth = ++me.visits; me['seen:' + page] = (me['seen:' + page] || 0) + 1; const fresh = !me['plan:' + page];
-  if (fresh && page === 'fashion') { me['plan:' + page] = ['classic', ...mix(Object.keys(LAYOUTS).filter(x => x !== 'classic'))]; me['open:' + page] = ['1', '2', '0']; }
+  if (fresh && page === 'fashion') { me['plan:' + page] = ['classic', ...mix(Object.keys(LAYOUTS).filter(x => x !== 'classic'))]; me['open:' + page] = ['film', '1', '2', '0']; }
   [plan] = deal('plan:' + page, Object.keys(plansOf(page)), 1); document.documentElement.dataset.cut = P.night ? '' : Object.keys(plansOf(page)).indexOf(plan) % 3; if (P.night) return night(page, fresh); let [kind] = deal('open:' + page, page === 'team' || page === 'agents' ? ['0'] : [...(P.film ? ['film'] : []), ...P.wides.map((_, i) => '' + i).filter(i => !(page === 'fashion' && i === '2' && !small()) && !(page === 'furniture' && i === '0'))], 1);   // on a wide screen that one puts the menu over his eyes
   { const f = mine_()[0], i = f && !carry ? P.wides.findIndex(w => (HERO[w.src] || []).includes(f.id)) : -1; if (i >= 0 && me['hero:' + page] !== i) kind = '' + i; }   // if there is a picture of what they looked at, open on it
   if (carry) { const w = carry.h ?? (P.wides[+kind]?.src === carry.w ? String((+kind + 1) % (page === 'fashion' && !small() ? 2 : P.wides.length)) : null); if (w !== null && (w === 'film' ? P.film : P.wides[+w])) kind = w; }
@@ -223,7 +228,16 @@ const open_ = () => [side, room, finder].find(d => d.open), mark_ = () => { try 
 const show_ = (d, id) => { const first = !open_(); d.showModal(); if (first && !history.state?.d) mark_(); if (id && history.state?.d) try { history.replaceState({ d: 1, p: id }, ''); } catch {} };
 addEventListener('popstate', () => { if (skip) { skip = false; return; } const d = open_(); if (d) { d.close(); if (open_()) mark_(); } const st = history.state; if (!d && st?.d && st.p && by(st.p)) { show(st.p); return; } if (st?.plan && st.n !== cur && plansOf(route())[st.plan]) { force(route(), st.plan); carry = st.c ? { ...st.c, same: 1 } : null; spot = st.y ? [st.y, st.six] : POS[st.n] ? [POS[st.n]] : null; } if (route() !== here) goTo(route(), null, 0); else if (!d && st?.plan && st.n !== cur) another(null, 1); });
 const route = () => { const p = location.hash.replace(/^#\/?/, ''); return PAGES[p] ? p : door; };
-const [door] = deal('door', ['nights', 'fashion', 'electronics', 'furniture', 'cpg', 'marketplaces'], 1); // the same link opens a different store on every visit; its floor plan is dealt too
+const door = 'fashion'; // the plain link always opens on fashion; its floor plan, opening, titles and stock are dealt on every visit
+
+/* ---------- moving pictures ---------- */
+/* Every product clip on screen plays by itself, silently, and stops when it leaves. A few at a time, so a phone keeps up. */
+const seen_v = new Set(), rolling = new Set(), roll = v => { v.src ||= v.dataset.src; v.onplaying = () => v.classList.add('on'); v.play().catch(() => {}); };
+const reels = () => { if (calm) return; const top = [side, room, finder].find(d => d.open), want = [...seen_v].filter(v => v.isConnected && (!top || top.contains(v))).slice(0, small() ? 4 : 8);
+  rolling.forEach(v => { if (!want.includes(v)) { v.pause(); rolling.delete(v); } }); want.forEach(v => { if (!rolling.has(v)) { rolling.add(v); roll(v); } }); };
+const reel_ = new IntersectionObserver(l => { l.forEach(({ target: v, isIntersecting: i }) => { if (!v.isConnected) reel_.unobserve(v); i && v.isConnected ? seen_v.add(v) : seen_v.delete(v); }); reels(); }, { threshold: .15 });
+const enlist = () => $$('video[data-src]:not([data-in])').forEach(v => { v.dataset.in = ''; reel_.observe(v); });
+new MutationObserver(enlist).observe(document.body, { childList: true, subtree: true }); document.addEventListener('visibilitychange', () => { if (!document.hidden) rolling.forEach(v => v.play().catch(() => {})); });
 
 /* ---------- product room, finder, side panels ---------- */
 const room = $('#room'), finder = $('#finder'), side = $('#side'), X = '<button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button>';
@@ -234,6 +248,7 @@ let hint; const keen = e => { const b = e.target.closest?.('[data-id]'), c = b &
 let opened = ''; function show(id, e) { const c = by(id); opened = id; look(id, 10); through(async () => {
   if (side.open) side.close(); await Promise.race([views(c), nap(6000)]); if (!room.open) show_(room, c.id); const first = pdp.draw(c); if (first) await Promise.race([new Promise(r => first.tagName === 'IMG' ? first.decode().then(r, r) : first.onloadeddata = r), nap(900)]); return room; }, e); }
 [room, finder, side].forEach(d => d.addEventListener('close', () => setTimeout(() => { if (!open_() && history.state?.d) { skip = true; history.back(); } }, 60)));
+[room, finder, side].forEach(d => new MutationObserver(reels).observe(d, { attributes: true, attributeFilter: ['open'] }));
 room.addEventListener('click', pdp.click); room.addEventListener('close', () => room.querySelectorAll('video').forEach(v => v.pause()));
 function spin(v) { let x = null, t = 0; v.onpointerdown = e => { x = e.clientX; t = v.currentTime; v.pause(); v.setPointerCapture(e.pointerId); }; v.onpointermove = e => { if (x === null || v.seeking) return; const d = v.duration || 1; v.currentTime = (((t + (e.clientX - x) / v.clientWidth * d * 1.2) % d) + d) % d; }; v.onpointerup = v.onpointercancel = () => { x = null; }; }
 const has = (c, w) => { const t = ' ' + [c.name, c.line, c.real, c.kind, c.world, ...Object.values(c.facts || {}), (c.night && c.facts?.Colour ? '' : HUES[c.world] || '').replace(/\|/g, ' ')].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\bt shirt/g, 't shirt tshirt'); return w.every(x => { const y = x.replace(/s$/, ''); return t.includes(' ' + y) || (y.length > 3 && t.includes(y)); }); };
@@ -266,8 +281,8 @@ const forget = b => { held = {}; clearTimeout(hint); for (const k in since) dele
 
 /* ---------- watching: hover dwell on desktop, centre dwell on touch ---------- */
 const since = {};
-document.addEventListener('pointerover', e => { const c = e.target.closest?.('.card'); if (!c || c.contains(e.relatedTarget) || e.pointerType === 'touch') return; since[c.dataset.id] = performance.now(); const v = c.querySelector('video'); if (v) { v.src ||= v.dataset.src; v.play().catch(() => {}); } });
-document.addEventListener('pointerout', e => { const c = e.target.closest?.('.card'); if (!c || c.contains(e.relatedTarget)) return; c.querySelector('video')?.pause(); const t = (performance.now() - since[c.dataset.id]) / 1000; delete since[c.dataset.id]; if (t > .7) look(c.dataset.id, Math.min(t, 10)); });
+document.addEventListener('pointerover', e => { const c = e.target.closest?.('.card'); if (!c || c.contains(e.relatedTarget) || e.pointerType === 'touch') return; since[c.dataset.id] = performance.now(); const v = c.querySelector('video'); if (v) roll(v); });
+document.addEventListener('pointerout', e => { const c = e.target.closest?.('.card'); if (!c || c.contains(e.relatedTarget)) return; const v = c.querySelector('video'); if (v && !rolling.has(v)) v.pause(); const t = (performance.now() - since[c.dataset.id]) / 1000; delete since[c.dataset.id]; if (t > .7) look(c.dataset.id, Math.min(t, 10)); });
 
 let lastY = 0; setInterval(() => { const y = scrollY, still = Math.abs(y - lastY) < 40; lastY = y; if (document.hidden || away || busy) return; if (room.open && opened) return look(opened, .5); if (!still || open_()) return;
   let best, bd = innerHeight * .5; for (const e of $$('#shop [data-id]')) { const r = e.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || !r.width || e.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) === false) continue; const d = Math.hypot(r.left + r.width / 2 - innerWidth / 2, r.top + r.height / 2 - innerHeight / 2); if (d < bd) { bd = d; best = e; } } if (best && (me.looks[best.dataset.id] || 0) < 4) look(best.dataset.id, .5); }, 400);

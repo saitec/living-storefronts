@@ -3,7 +3,7 @@
 A store that builds itself again on every visit. One link, many stores. KTLG (ktlg.ai) uses it to show that a brand's whole storefront, from the photo to the product page, can be made, tested and remade by agents.
 
 ## See it
-- Live, a different store every time it opens: https://saitec.github.io/living-storefronts/
+- Live, a new fashion store every time it opens: https://saitec.github.io/living-storefronts/
 - Code, photos, films and the story: https://github.com/saitec/living-storefronts
 - Add `#/nights`, `#/fashion`, `#/electronics`, `#/furniture`, `#/cpg`, `#/marketplaces` or `#/agents` to the live link to open one store.
 
@@ -22,8 +22,8 @@ A store that builds itself again on every visit. One link, many stores. KTLG (kt
 Unzip the full kit. Open `site/` with any local web server and it runs. Edit `src/`, run `build.sh`, then `python3 pack.py new-folder` to get one folder ready to host.
 
 ## How one visit works
-1. The link is opened. The page deals a store (After Dark, Fashion, Electronics, Furniture, CPG or Marketplaces). It works like a pack of cards: no store repeats until all have been seen.
-2. It deals a floor plan for that store, then an opening picture, a paper colour, titles and stock, the same way.
+1. The link is opened. It always opens on Fashion, and a new visitor sees the snow film first. After Dark, Electronics, Furniture, CPG and Marketplaces are in the menu.
+2. The page deals a floor plan, then an opening, a paper colour, titles and stock. It works like a pack of cards: no floor plan repeats until all have been seen.
 3. A black loader types the store number and the floor plan's name.
 4. The page watches what gets lingered on. The next store puts more of that first. This stays in the visitor's browser.
 5. Opening a product deals one of the product page layouts, with the photos in a new order.

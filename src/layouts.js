@@ -2,7 +2,9 @@
    k = { P page, wide(i), port(i), title(i), goods(n), card, some, count, tail } */
 const NX = '<button class="nx pv" aria-label="Previous"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button><button class="nx" aria-label="Next"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button>';
 const slide = (inner, label) => `<div class="slide"><div class="rail" tabindex="0" role="group" aria-label="${label}">${inner}</div>${NX}</div>`;
-const img = (src, pos) => `<img loading="lazy" decoding="async" src="${src}" alt=""${pos ? ` style="object-position:${pos}"` : ''}>`;
+/* a picture that has a film gets it laid over the top */
+const film_ = (src, pos) => /^c\/snow/.test(src) ? `<video class="mv" muted loop playsinline preload="none" data-src="${src.replace('.webp', '.mp4')}" aria-hidden="true"${pos ? ` style="object-position:${pos}"` : ''}></video>` : '';
+const img = (src, pos) => `<img loading="lazy" decoding="async" src="${src}" alt=""${pos ? ` style="object-position:${pos}"` : ''}>${film_(src, pos)}`;
 const col = (k, i, n, c = '') => `<section class="col ${c}"><div class="hd"><h2>${k.title(i)}</h2>${i ? '' : '<button class="btn" data-find="all">See everything</button>'}</div>${slide(k.goods(n).map(k.card).join(''), k.title(i))}</section>`;
 const wide = w => w ? `<section class="wide">${img(w.src, w.pos)}<h2>${w.h}</h2><p>${w.p}</p></section>` : '';
 

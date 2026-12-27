@@ -23,3 +23,7 @@ Scroll plays the product. Move down and the person or object turns. Stop and it 
 - Tie motion to scroll or a drag, not a timer, wherever the visitor could be in charge.
 - 60 frames a second or cut it.
 - With reduced motion on, everything shows at its end state and nothing autoplays.
+
+## Clips on the shelves
+
+Product clips play by themselves, silently, while they are on screen, and stop when they leave. A phone plays four at most and a desktop eight. Shelves alternate a product that moves with one that doesn't. Visitors who ask their device for less motion get the photos.

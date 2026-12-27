@@ -61,6 +61,7 @@ const vista = (src, h, p, lift = 0, pos = '50% 50%') => ({ src: src.startsWith('
 window.PAGES = {
   fashion: { name: 'Fashion', h: 'Your store should work harder than you do.', kinds: [['Jacket', 'Jackets'], ['Hoodie', 'Hoodies'], ['Kurta', 'Kurtas'], ['tops', 'T-shirts and shirts'], ['women', 'Women’s']],
     say: [['This is a', 'living store.', 'Generated the second you arrived.'], ['Everything here', 'wants your eye.', 'Placed for delight. For wow. For one more minute.'], ['Refresh it.', 'Meet another.', 'No two visits get the same store.'], ['Go ahead.', 'Shop around.', 'The next one learns from this one.']],
+    film: true,
     wides: [vista('m/hero-168.webp', 'Dressed for the Algorithm', 'One shoot. Every shopper.', .075, '48% 12%'), vista('m/hero-205.webp', 'She Stops the Scroll', 'One look. The whole room turns.', .075, '50% 12%'), vista('m/hero-203.webp', 'Same Wardrobe, New Story', 'Restyled for whoever walks in.', .03, '50% 12%')],
     ports: ['m/hero-206.webp', 'm/hero-202.webp', 'm/hero-167.webp', 'm/hero-204.webp', 'c/look-face.webp', 'c/look-arch.webp'], titles: ['Scroll Stoppers', 'Dressed to Convert', 'Too Good to Bounce', 'Fresh Off the Agents', 'Click Bait, but Silk', 'In Mint Condition'] },
   electronics: { name: 'Electronics', h: 'Show the specs. Sell the feeling.', kinds: [['Audio', 'Audio'], ['Cameras', 'Cameras'], ['Kitchen', 'Kitchen'], ['Home', 'Home'], ['Play', 'Play'], ['Wearables', 'Wearables']],
